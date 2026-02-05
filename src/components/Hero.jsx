@@ -8,7 +8,7 @@ const Hero = () => {
     <section className="hero" id="home">
       <video
         className="hero-video"
-        src="Video/WhatsApp Video 2025-04-03 at 10.57.19 AM.mp4"
+        src="/Video/WhatsApp Video 2025-04-03 at 10.57.19 AM.mp4"
         autoPlay
         muted
         loop

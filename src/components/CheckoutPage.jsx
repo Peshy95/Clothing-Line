@@ -11,7 +11,7 @@ const CheckoutPage = () => {
     name: "",
     phone: "",
     address: "",
-    payment: "card",
+    payment: "",
   });
 
   const handleChange = (e) => {
@@ -52,14 +52,13 @@ const CheckoutPage = () => {
     const message = `🛍️ *New Order from ${formData.name}*%0A
 📞 Phone: ${formData.phone}%0A
 🏠 Address: ${formData.address}%0A
-💳 Payment: ${formData.payment}%0A
 -----------------------------%0A
 ${orderDetails}%0A
 -----------------------------%0A
 💰 *Total: Ksh ${calculateTotal()}*`;
 
     // 🟢 Change the number below to your real WhatsApp business number
-    window.open(`https://wa.me/2540721879015?text=${message}`, "_blank");
+    window.open(`https://wa.me/254748701618?text=${message}`, "_blank");
 
     clearCart();
     navigate("/");
@@ -131,7 +130,7 @@ ${orderDetails}%0A
               value={formData.payment}
               onChange={handleChange}
             >
-              <option value="card">Credit/Debit Card</option>
+            
               <option value="mpesa">M-Pesa</option>
               <option value="cod">Cash on Delivery</option>
             </select>

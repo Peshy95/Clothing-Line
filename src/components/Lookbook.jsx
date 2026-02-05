@@ -9,6 +9,7 @@ const items = [
   { id: 4, name: "Denim Street Jacket", image: "/Images/two.jpeg", price: "Ksh 5,200" },
   { id: 5, name: "Chunky Sneakers", image: "/Images/drinking.jpeg", price: "Ksh 6,000" },
   { id: 6, name: "Street Cap", image: "/Images/cap.jpeg", price: "Ksh 1,800" },
+  { id: 7, name: " crop top", image: "/Images/crop top.jpeg", price: "Ksh 1,800" },
 ];
 
 const Lookbook = () => {

@@ -8,7 +8,9 @@ import CartPage from "./components/CartPage";
 import CheckoutPage from "./components/CheckoutPage";
 import CartDrawer from "./components/CartDrawer";
 import { CartProvider } from "./contexts/CartContext";
-import AdminPage from "./components/AdminPage";  // ✅ Add this line
+import About from "./components/About";
+import AdminPage from "./components/AdminPage";
+import QrCodePage from "./components/QrCodePage"; // ✅ New QR page
 
 function App() {
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -26,7 +28,9 @@ function App() {
           />
           <Route path="/cart" element={<CartPage />} />
           <Route path="/checkout" element={<CheckoutPage />} />
-          <Route path="/admin" element={<AdminPage />} /> {/* ✅ New route */}
+          <Route path="/admin" element={<AdminPage />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/qr" element={<QrCodePage />} /> {/* ✅ QR Code route */}
         </Routes>
         <CartDrawer isOpen={drawerOpen} onClose={() => setDrawerOpen(false)} />
       </Router>
@@ -35,6 +39,7 @@ function App() {
 }
 
 export default App;
+
 
 
 

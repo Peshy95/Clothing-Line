@@ -13,8 +13,8 @@ const Navbar = ({ onCartClick }) => {
   const navLinks = [
     { name: "Home", path: "/" },
     { name: "Lookbook", path: "/lookbook" },
-    { name: "About", path: "/about" },
-    { name: "Contact", path: "/contact" },
+    // { name: "Contact", path: "/contact" },
+   { name: "About", path: "/about" },
   ];
 
   // 🧮 Count total items in cart

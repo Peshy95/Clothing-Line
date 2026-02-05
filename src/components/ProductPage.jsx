@@ -1,5 +1,5 @@
 import { useParams, Link } from "react-router-dom";
-import { useState, useContext } from "react";
+import { useState, useContext, useEffect } from "react";
 import { CartContext } from "../contexts/CartContext";
 import CartDrawer from "../components/CartDrawer";
 import "./ProductPage.css";
@@ -11,17 +11,28 @@ const products = [
   { id: 4, name: "Denim Street Jacket", image: "/Images/two.jpeg", price: "5200", description: "Raw denim jacket with detailed stitching and strong character." },
   { id: 5, name: "Chunky Sneakers", image: "/Images/drinking.jpeg", price: "6000", description: "Modern chunky sneakers to complete your urban fit." },
   { id: 6, name: "Street Cap", image: "/Images/cap.jpeg", price: "1800", description: "Adjustable cap with embroidered logo — street classic." },
+  { id: 7, name: "Crop top", image: "/Images/crop top(2).jpeg", price: "1800", description: "Stylish cropped top with Ngigztingz59 edge." },
 ];
 
 const ProductPage = () => {
   const { id } = useParams();
   const product = products.find((p) => p.id === parseInt(id));
   const { addToCart } = useContext(CartContext);
+
   const [selectedSize, setSelectedSize] = useState("");
   const [quantity, setQuantity] = useState(1);
   const [isDrawerOpen, setDrawerOpen] = useState(false);
+  const [error, setError] = useState("");
 
   if (!product) return <h2>Product not found</h2>;
+
+  // Auto-clear error after 3 seconds
+  useEffect(() => {
+    if (error) {
+      const timer = setTimeout(() => setError(""), 3000);
+      return () => clearTimeout(timer);
+    }
+  }, [error]);
 
   // Handle quantity change
   const changeQuantity = (amount) => {
@@ -35,11 +46,12 @@ const ProductPage = () => {
 
   const handleBuy = () => {
     if (!selectedSize) {
-      alert("Please select a size before buying.");
+      setError("⚠️ Please select a size before adding to cart.");
       return;
     }
 
-    // ✅ Add product properly
+    setError(""); // clear the error when size is selected
+
     addToCart({
       id: product.id,
       name: product.name,
@@ -49,7 +61,6 @@ const ProductPage = () => {
       quantity,
     });
 
-    // ✅ Open mini preview drawer
     setDrawerOpen(true);
   };
 
@@ -67,7 +78,10 @@ const ProductPage = () => {
           <label>Select Size:</label>
           <select
             value={selectedSize}
-            onChange={(e) => setSelectedSize(e.target.value)}
+            onChange={(e) => {
+              setSelectedSize(e.target.value);
+              setError("");
+            }}
           >
             <option value="">--Choose--</option>
             <option value="S">S</option>
@@ -75,6 +89,8 @@ const ProductPage = () => {
             <option value="L">L</option>
             <option value="XL">XL</option>
           </select>
+
+          {error && <p className="error-text">{error}</p>}
         </div>
 
         {/* Quantity Selector */}
@@ -102,7 +118,7 @@ const ProductPage = () => {
         </Link>
       </div>
 
-      {/* 🟢 Mini Cart Drawer */}
+      {/* Mini Cart Drawer */}
       <CartDrawer isOpen={isDrawerOpen} onClose={() => setDrawerOpen(false)} />
     </div>
   );
