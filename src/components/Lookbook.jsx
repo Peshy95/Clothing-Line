@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import "./lookbook.css";
+import "./Lookbook.css";
 
 const items = [
   { id: 1, name: "Urban Hoodie", image: "Images/gost.jpeg", price: "Ksh 3,500" },
